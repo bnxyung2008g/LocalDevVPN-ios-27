@@ -4,7 +4,8 @@ Túnel de red local para iOS desarrollado por **BNXYUNG7**.
 
 ## Descarga
 
-[Descargar IPA](https://github.com/bnxyung2008g/LocalDevVPN-ios-27/raw/main/ipa/LocalDevVPN-v1.4.0-b2-fakesigned-75ee1b8.ipa)
+- [Descargar IPA v1.4.0 b2 (fakesigned 90296c7)](https://github.com/bnxyung2008g/LocalDevVPN-ios-27/releases/download/v1.4.0-b2-90296c7/LocalDevVPN-v1.4.0-b2-fakesigned-90296c7.ipa)
+- [Ver todas las releases](https://github.com/bnxyung2008g/LocalDevVPN-ios-27/releases)
 
 ## Características
 
