@@ -14,7 +14,7 @@ workflows:
       vars:
         XCODE_PROJECT: "LocalDevVPN.xcodeproj"
         XCODE_SCHEME: "LocalDevVPN"
-        IPA_BASENAME: "LocalDevVPN-v1.4.0-b1-fakesigned"
+        IPA_BASENAME: "LocalDevVPN-v1.4.0-b2-fakesigned"
     scripts:
       - name: Identify IPA build
         script: |
@@ -77,12 +77,108 @@ workflows:
             echo "commit:   ${CM_COMMIT:-desconocido}"
             echo "rama:     ${CM_BRANCH:-desconocida}"
             echo "xcode:    $(xcodebuild -version | sed -n 1p)"
-            echo "tunnel:   com.jkcoxson.LocalDevVPN.TunnelProv / localdevvpn://"
+            echo "tunnel:   com.bnxyung7.LocalDevVPN.TunnelProv / localdevvpn://"
           } > "${IPA_BASENAME}-manifest.txt"
           cat "${IPA_BASENAME}.sha256"
           cat "${IPA_BASENAME}-manifest.txt"
           ls -lh "${IPA_BASENAME}.ipa"
     artifacts:
-      - "$CM_BUILD_DIR/LocalDevVPN-v1.4.0-b1-fakesigned-*.ipa"
-      - "$CM_BUILD_DIR/LocalDevVPN-v1.4.0-b1-fakesigned-*.sha256"
-      - "$CM_BUILD_DIR/LocalDevVPN-v1.4.0-b1-fakesigned-*-manifest.txt"
+      - "$CM_BUILD_DIR/LocalDevVPN-v1.4.0-b2-fakesigned-*.ipa"
+      - "$CM_BUILD_DIR/LocalDevVPN-v1.4.0-b2-fakesigned-*.sha256"
+      - "$CM_BUILD_DIR/LocalDevVPN-v1.4.0-b2-fakesigned-*-manifest.txt"
+
+  # Workflow manual: para generar un IPA instalable de verdad en iPhone real.
+  # Sube en Codemagic (Code signing identities):
+  #   - certificado .p12 (Apple Development / Ad Hoc / Enterprise)
+  #   - perfil de com.bnxyung7.LocalDevVPN (con Network Extensions)
+  #   - perfil de com.bnxyung7.LocalDevVPN.TunnelProv (con Network Extensions)
+  # Codemagic empareja ambos perfiles por bundle id automáticamente.
+  # Si tus perfiles son de otro tipo, cambia distribution_type y archive-method
+  # (ad_hoc | development | enterprise | app_store).
+  ios-signed-ipa:
+    name: LocalDevVPN Signed IPA
+    max_build_duration: 60
+    environment:
+      xcode: "27.3"
+      ios_signing:
+        distribution_type: ad_hoc
+        bundle_identifier: com.bnxyung7.LocalDevVPN
+      vars:
+        XCODE_PROJECT: "LocalDevVPN.xcodeproj"
+        XCODE_SCHEME: "LocalDevVPN"
+        IPA_BASENAME: "LocalDevVPN-v1.4.0-b2-signed"
+    scripts:
+      - name: Identify IPA build
+        script: |
+          set -euo pipefail
+          COMMIT_SHA="$(git rev-parse --short=7 HEAD 2>/dev/null || echo "${CM_COMMIT:0:7}")"
+          echo "IPA_BASENAME=${IPA_BASENAME}-${COMMIT_SHA}" >> "$CM_ENV"
+      - name: Resolve Swift packages
+        script: |
+          set -euo pipefail
+          xcodebuild -resolvePackageDependencies \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME"
+      - name: Configure signing profiles
+        script: |
+          set -euo pipefail
+          xcode-project use-profiles \
+            --project "$XCODE_PROJECT" \
+            --archive-method ad-hoc \
+            --export-options-plist "$CM_BUILD_DIR/export_options.plist"
+      - name: Build and export signed IPA
+        script: |
+          set -euo pipefail
+          rm -rf "$CM_BUILD_DIR/ipa-signed"
+          mkdir -p "$CM_BUILD_DIR/ipa-signed"
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME" \
+            --archive-directory "$CM_BUILD_DIR/build/xcarchive" \
+            --ipa-directory "$CM_BUILD_DIR/ipa-signed" \
+            --export-options-plist "$CM_BUILD_DIR/export_options.plist" \
+            --archive-xcargs "COMPILER_INDEX_STORE_ENABLE=NO"
+          SRC_IPA="$(find "$CM_BUILD_DIR/ipa-signed" -maxdepth 1 -name '*.ipa' | head -n 1)"
+          test -n "$SRC_IPA"
+          FINAL="$CM_BUILD_DIR/ipa-signed/${IPA_BASENAME}.ipa"
+          if [ "$SRC_IPA" != "$FINAL" ]; then
+            mv "$SRC_IPA" "$FINAL"
+          fi
+          shasum -a 256 "$FINAL" > "$CM_BUILD_DIR/ipa-signed/${IPA_BASENAME}.sha256"
+      - name: Verify signed VPN extension
+        script: |
+          set -euo pipefail
+          FINAL="$CM_BUILD_DIR/ipa-signed/${IPA_BASENAME}.ipa"
+          rm -rf "$CM_BUILD_DIR/ipa-signed/unpacked"
+          unzip -q "$FINAL" -d "$CM_BUILD_DIR/ipa-signed/unpacked"
+          APP="$CM_BUILD_DIR/ipa-signed/unpacked/Payload/LocalDevVPN.app"
+          APPEX="$APP/PlugIns/TunnelProv.appex"
+          test -d "$APP"
+          test -d "$APPEX"
+          test -f "$APP/embedded.mobileprovision"
+          test -f "$APPEX/embedded.mobileprovision"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          codesign -d --entitlements :- "$APP" 2>/dev/null > "$CM_BUILD_DIR/ipa-signed/app-entitlements.plist"
+          codesign -d --entitlements :- "$APPEX" 2>/dev/null > "$CM_BUILD_DIR/ipa-signed/appex-entitlements.plist"
+          grep -q allow-vpn "$CM_BUILD_DIR/ipa-signed/app-entitlements.plist"
+          grep -q packet-tunnel-provider "$CM_BUILD_DIR/ipa-signed/app-entitlements.plist"
+          grep -q packet-tunnel-provider "$CM_BUILD_DIR/ipa-signed/appex-entitlements.plist"
+          {
+            echo "producto: ${IPA_BASENAME}.ipa"
+            echo "sha256:   $(awk '{print $1}' "$CM_BUILD_DIR/ipa-signed/${IPA_BASENAME}.sha256")"
+            echo "version:  $(plutil -extract CFBundleShortVersionString raw "$APP/Info.plist") ($(plutil -extract CFBundleVersion raw "$APP/Info.plist"))"
+            echo "bundle:   $(plutil -extract CFBundleIdentifier raw "$APP/Info.plist")"
+            echo "appex:    $(plutil -extract CFBundleIdentifier raw "$APPEX/Info.plist")"
+            echo "commit:   ${CM_COMMIT:-desconocido}"
+            echo "rama:     ${CM_BRANCH:-desconocida}"
+            echo "xcode:    $(xcodebuild -version | sed -n 1p)"
+            echo "firmado:  ad-hoc / Network Extension verificado"
+          } > "$CM_BUILD_DIR/ipa-signed/${IPA_BASENAME}-manifest.txt"
+          cat "$CM_BUILD_DIR/ipa-signed/${IPA_BASENAME}-manifest.txt"
+          ls -lh "$FINAL"
+    artifacts:
+      - "$CM_BUILD_DIR/ipa-signed/LocalDevVPN-v1.4.0-b2-signed-*.ipa"
+      - "$CM_BUILD_DIR/ipa-signed/LocalDevVPN-v1.4.0-b2-signed-*.sha256"
+      - "$CM_BUILD_DIR/ipa-signed/LocalDevVPN-v1.4.0-b2-signed-*-manifest.txt"
+      - "$CM_BUILD_DIR/ipa-signed/app-entitlements.plist"
+      - "$CM_BUILD_DIR/ipa-signed/appex-entitlements.plist"

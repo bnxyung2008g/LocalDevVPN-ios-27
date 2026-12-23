@@ -1,12 +1,14 @@
 // Your Team ID. 
 // If you have a paid Apple Developer account, you can find your Team ID at 
 // https://developer.apple.com/account/#/membership
-DEVELOPMENT_TEAM = 95J8WZ4TN8
+DEVELOPMENT_TEAM = YOURTEAMID
 
 // Prefix of unique bundle IDs registered to you in Apple Developer Portal.
 // You need to register:
-//   - com.myuniquename.StosVPN.TunnelProv
-ORG_IDENTIFIER = com.stossy11
+//   - com.bnxyung7.LocalDevVPN
+//   - com.bnxyung7.LocalDevVPN.TunnelProv
+// Both App IDs need the Network Extensions capability enabled.
+ORG_IDENTIFIER = com.bnxyung7
 
 // Signing style: Manual or Automatic
 CODE_SIGN_STYLE = Automatic
