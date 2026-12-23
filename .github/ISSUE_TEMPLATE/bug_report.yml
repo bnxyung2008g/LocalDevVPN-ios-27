@@ -1,0 +1,59 @@
+name: Bug report
+description: Reporta un problema con LocalDevVPN
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportar. Incluye la mayor cantidad de detalle posible.
+  - type: input
+    id: ios
+    attributes:
+      label: Versión de iOS
+      placeholder: "Ej: 27.3"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Modelo del dispositivo
+      placeholder: "Ej: iPhone 15 Pro"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Método de instalación
+      options:
+        - SideStore
+        - LiveContainer
+        - Build firmada con certificado de paga
+        - Otra
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del problema
+      description: ¿Qué ocurrió y qué esperabas que ocurriera?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1. Abrir LocalDevVPN
+        2. Pulsar Conectar
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs o capturas
+      description: Pega logs de la app o capturas si las tienes.
+      render: text
+    validations:
+      required: false
