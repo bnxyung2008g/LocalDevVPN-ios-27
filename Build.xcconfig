@@ -6,7 +6,7 @@ CURRENT_PROJECT_VERSION = 2
 
 // Vars to be overwritten by `CodeSigning.xcconfig` if exists
 DEVELOPMENT_TEAM = 42Q7QX86GV
-ORG_IDENTIFIER = com.bnxyung7
+ORG_IDENTIFIER = com.jkcoxson
 
 CODE_SIGN_STYLE = Automatic
 

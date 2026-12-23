@@ -15,7 +15,7 @@ Túnel de red local para iOS desarrollado por **bnxyung7**.
 
 ## Firma
 
-Usa los App IDs `com.bnxyung7.LocalDevVPN` y `com.bnxyung7.LocalDevVPN.TunnelProv` con **Network Extensions** habilitado. Requiere certificado de Apple Developer de paga y perfiles de aprovisionamiento para ambos IDs.
+Usa los App IDs `com.jkcoxson.LocalDevVPN` y `com.jkcoxson.LocalDevVPN.TunnelProv` con **Network Extensions** habilitado. Requiere certificado de Apple Developer de paga y perfiles de aprovisionamiento para ambos IDs.
 
 ## Créditos
 

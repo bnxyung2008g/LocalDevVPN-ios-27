@@ -77,7 +77,7 @@ workflows:
             echo "commit:   ${CM_COMMIT:-desconocido}"
             echo "rama:     ${CM_BRANCH:-desconocida}"
             echo "xcode:    $(xcodebuild -version | sed -n 1p)"
-            echo "tunnel:   com.bnxyung7.LocalDevVPN.TunnelProv / localdevvpn://"
+            echo "tunnel:   com.jkcoxson.LocalDevVPN.TunnelProv / localdevvpn://"
           } > "${IPA_BASENAME}-manifest.txt"
           cat "${IPA_BASENAME}.sha256"
           cat "${IPA_BASENAME}-manifest.txt"
@@ -90,8 +90,8 @@ workflows:
   # Workflow manual: para generar un IPA instalable de verdad en iPhone real.
   # Sube en Codemagic (Code signing identities):
   #   - certificado .p12 (Apple Development / Ad Hoc / Enterprise)
-  #   - perfil de com.bnxyung7.LocalDevVPN (con Network Extensions)
-  #   - perfil de com.bnxyung7.LocalDevVPN.TunnelProv (con Network Extensions)
+  #   - perfil de com.jkcoxson.LocalDevVPN (con Network Extensions)
+  #   - perfil de com.jkcoxson.LocalDevVPN.TunnelProv (con Network Extensions)
   # Codemagic empareja ambos perfiles por bundle id automáticamente.
   # Si tus perfiles son de otro tipo, cambia distribution_type y archive-method
   # (ad_hoc | development | enterprise | app_store).
@@ -102,7 +102,7 @@ workflows:
       xcode: "27.3"
       ios_signing:
         distribution_type: ad_hoc
-        bundle_identifier: com.bnxyung7.LocalDevVPN
+        bundle_identifier: com.jkcoxson.LocalDevVPN
       vars:
         XCODE_PROJECT: "LocalDevVPN.xcodeproj"
         XCODE_SCHEME: "LocalDevVPN"

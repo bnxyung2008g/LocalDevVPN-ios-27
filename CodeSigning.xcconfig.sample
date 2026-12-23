@@ -5,10 +5,10 @@ DEVELOPMENT_TEAM = YOURTEAMID
 
 // Prefix of unique bundle IDs registered to you in Apple Developer Portal.
 // You need to register:
-//   - com.bnxyung7.LocalDevVPN
-//   - com.bnxyung7.LocalDevVPN.TunnelProv
+//   - com.jkcoxson.LocalDevVPN
+//   - com.jkcoxson.LocalDevVPN.TunnelProv
 // Both App IDs need the Network Extensions capability enabled.
-ORG_IDENTIFIER = com.bnxyung7
+ORG_IDENTIFIER = com.jkcoxson
 
 // Signing style: Manual or Automatic
 CODE_SIGN_STYLE = Automatic
