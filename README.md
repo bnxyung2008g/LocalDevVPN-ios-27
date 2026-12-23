@@ -18,6 +18,13 @@ Túnel de red local para iOS desarrollado por **BNXYUNG7**.
 
 Usa los App IDs `com.jkcoxson.LocalDevVPN` y `com.jkcoxson.LocalDevVPN.TunnelProv` con **Network Extensions** habilitado. Requiere certificado de Apple Developer de paga y perfiles de aprovisionamiento para ambos IDs.
 
+## Instalación y solución de problemas
+
+- **Instalación**: usa SideStore o LiveContainer para instalar la IPA fakesigned.
+- **"Update Required" o "must be updated by the developer"**: la build fakesigned no puede activar Network Extensions en iOS stock; instala la build firmada con certificado de paga y perfiles con Network Extensions.
+- **Se queda en "Connecting"**: elimina la configuración VPN anterior en Ajustes → VPN y vuelve a abrir la app para crear una nueva.
+- **Sin conexión tras conectar**: verifica que la app cliente use `10.7.1.1` / `10.7.0.1` o restablece la IP del túnel en Ajustes de LocalDevVPN.
+
 ## Créditos
 
 Desarrollado por **BNXYUNG7**.
