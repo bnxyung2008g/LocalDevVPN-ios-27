@@ -2,8 +2,8 @@
 //  Constants.swift
 //  LocalDevVPN
 //
-//  Created by Magesh K on 11/07/26.
-//  Copyright © 2026 LocalDevVPN. All rights reserved.
+//  Created by bnxyung7.
+//  Copyright © 2026 bnxyung7. All rights reserved.
 //
 
 import Foundation

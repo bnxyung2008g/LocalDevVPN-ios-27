@@ -2,7 +2,7 @@
 //  ContentView.swift
 //  LocalDevVPN
 //
-//  Created by Stossy11 on 28/03/2025.
+//  Created by bnxyung7.
 //
 
 import Foundation
@@ -1292,11 +1292,6 @@ struct SettingsView: View {
                 }
 
                 Section(header: Text("app_information")) {
-                    Button {
-                        UIApplication.shared.open(URL(string: "https://jkcoxson.com/cdn/LocalDevVPN/LocalDevVPNPrivacyPolicy.md")!, options: [:])
-                    } label: {
-                        Label("privacy_policy", systemImage: "lock.shield")
-                    }
                     NavigationLink(destination: DataCollectionInfoView()) {
                         Label("data_collection_policy", systemImage: "hand.raised.slash")
                     }

@@ -28,8 +28,8 @@
       ],
       "layers" : [
         {
-          "image-name" : "StosPlug 3.svg",
-          "name" : "StosPlug 3"
+          "image-name" : "VPNPlug 3.svg",
+          "name" : "VPNPlug 3"
         }
       ],
       "shadow" : {
@@ -72,8 +72,8 @@
             }
           ],
           "hidden" : false,
-          "image-name" : "StosPlug 2.svg",
-          "name" : "StosPlug"
+          "image-name" : "VPNPlug 2.svg",
+          "name" : "VPNPlug"
         }
       ],
       "shadow" : {

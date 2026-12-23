@@ -2,7 +2,7 @@
 //  VPNShortcuts.swift
 //  LocalDevVPN
 //
-//  Created by se2crid on 7/12/2025.
+//  Created by bnxyung7.
 //
 
 import Foundation
