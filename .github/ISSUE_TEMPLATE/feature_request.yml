@@ -1,0 +1,17 @@
+name: Feature request
+description: Propón una mejora para LocalDevVPN
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué mejora propones?
+    validations:
+      required: true
+  - type: textarea
+    id: usecase
+    attributes:
+      label: ¿Para qué sirve o qué problema resuelve?
+    validations:
+      required: true
