@@ -1,6 +1,6 @@
 # LocalDevVPN
 
-Túnel de red local para iOS desarrollado por **bnxyung7**.
+Túnel de red local para iOS desarrollado por **BNXYUNG7**.
 
 ## Descarga
 
@@ -19,7 +19,7 @@ Usa los App IDs `com.jkcoxson.LocalDevVPN` y `com.jkcoxson.LocalDevVPN.TunnelPro
 
 ## Créditos
 
-Desarrollado por **bnxyung7**.
+Desarrollado por **BNXYUNG7**.
 
 ## Canales oficiales
 

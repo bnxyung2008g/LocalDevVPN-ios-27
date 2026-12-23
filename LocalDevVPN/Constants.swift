@@ -2,8 +2,8 @@
 //  Constants.swift
 //  LocalDevVPN
 //
-//  Created by bnxyung7.
-//  Copyright © 2026 bnxyung7. All rights reserved.
+//  Created by BNXYUNG7.
+//  Copyright © 2026 BNXYUNG7. All rights reserved.
 //
 
 import Foundation

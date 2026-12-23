@@ -2,7 +2,7 @@
 //  VPNShortcuts.swift
 //  LocalDevVPN
 //
-//  Created by bnxyung7.
+//  Created by BNXYUNG7.
 //
 
 import Foundation
