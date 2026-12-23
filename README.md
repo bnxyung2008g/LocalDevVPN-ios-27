@@ -2,6 +2,10 @@
 
 Túnel de red local para iOS desarrollado por **bnxyung7**.
 
+## Descarga
+
+[Descargar IPA](https://github.com/bnxyung2008g/LocalDevVPN-ios-27/raw/main/ipa/LocalDevVPN-v1.4.0-b2-fakesigned-75ee1b8.ipa)
+
 ## Características
 
 - Túnel local loopback `10.7.1.1` ↔ `10.7.0.1` compatible con X.
