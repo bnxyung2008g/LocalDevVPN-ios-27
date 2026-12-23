@@ -34,4 +34,3 @@ Desarrollado por **BNXYUNG7**.
 - Telegram: https://t.me/projectbnxyung7
 - Discord: https://discord.gg/projectbnxyung7
 - YouTube: https://www.youtube.com/@bnxyung7
-- WhatsApp: https://wa.me/+18096351533
