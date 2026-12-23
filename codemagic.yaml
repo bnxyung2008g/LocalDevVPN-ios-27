@@ -1,0 +1,67 @@
+workflows:
+  ios-unsigned-ipa:
+    name: LocalDevVPN IPA
+    max_build_duration: 60
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    environment:
+      xcode: "26.6"
+      vars:
+        XCODE_PROJECT: "LocalDevVPN.xcodeproj"
+        XCODE_SCHEME: "LocalDevVPN"
+        IPA_BASENAME: "LocalDevVPN-v1.4.0-b1-fakesigned"
+    scripts:
+      - name: Identify IPA build
+        script: |
+          set -euo pipefail
+          COMMIT_SHA="$(git rev-parse --short=7 HEAD 2>/dev/null || echo "${CM_COMMIT:0:7}")"
+          echo "IPA_BASENAME=${IPA_BASENAME}-${COMMIT_SHA}" >> "$CM_ENV"
+      - name: Resolve Swift packages
+        script: |
+          set -euo pipefail
+          xcodebuild -resolvePackageDependencies \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME"
+      - name: Build unsigned archive
+        script: |
+          set -euo pipefail
+          xcodebuild archive \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/LocalDevVPN.xcarchive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Package IPA with VPN entitlements
+        script: |
+          set -euo pipefail
+          APP="build/LocalDevVPN.xcarchive/Products/Applications/LocalDevVPN.app"
+          test -d "$APP"
+          if ! command -v ldid >/dev/null 2>&1; then
+            brew install ldid
+          fi
+          rm -rf ipa_work
+          mkdir -p ipa_work/Payload
+          cp -R "$APP" ipa_work/Payload/LocalDevVPN.app
+          APPEX="$(find ipa_work/Payload/LocalDevVPN.app/PlugIns -maxdepth 1 -name '*.appex' -type d | head -n 1)"
+          test -n "$APPEX"
+          APPEX_BIN="$APPEX/$(basename "$APPEX" .appex)"
+          test -f "$APPEX_BIN"
+          test -f ipa_work/Payload/LocalDevVPN.app/LocalDevVPN
+          ldid -S"$CM_BUILD_DIR/TunnelProv/TunnelProv.entitlements" "$APPEX_BIN"
+          ldid -S"$CM_BUILD_DIR/LocalDevVPN/LocalDevVPN.entitlements" "ipa_work/Payload/LocalDevVPN.app/LocalDevVPN"
+          cd ipa_work
+          zip -qr "$CM_BUILD_DIR/${IPA_BASENAME}.ipa" Payload
+          cd "$CM_BUILD_DIR"
+          shasum -a 256 "${IPA_BASENAME}.ipa" > "${IPA_BASENAME}.sha256"
+          cat "${IPA_BASENAME}.sha256"
+          ls -lh "${IPA_BASENAME}.ipa"
+    artifacts:
+      - "$CM_BUILD_DIR/LocalDevVPN-v1.4.0-b1-fakesigned-*.ipa"
+      - "$CM_BUILD_DIR/LocalDevVPN-v1.4.0-b1-fakesigned-*.sha256"
